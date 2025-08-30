@@ -327,7 +327,9 @@ class VectorImage:
         svg_attributes['viewBox'] = '{} {} {} {}'.format(int(self.view_x), int(self.view_y), int(self.view_width),
                                                          int(self.view_height))
 
-        svg_attributes['size'] =(svg_attributes['width'], svg_attributes['height'])
+        # svgwrite.Drawing already accepts size via filename/size args in svgpathtools,
+        # avoid passing a duplicate 'size' attribute that causes TypeError.
+        # svg_attributes['size'] = (svg_attributes['width'], svg_attributes['height'])
         if 'nodes' in kwargs:
             nodes = kwargs['nodes']
         else:

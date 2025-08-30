@@ -1,4 +1,4 @@
-FROM nvidia/cuda:11.1-devel-ubuntu16.04
+FROM nvidia/cuda:12.8-devel-ubuntu20.04
 RUN apt-get update
 
 RUN apt-get install -y --no-install-recommends apt-utils
